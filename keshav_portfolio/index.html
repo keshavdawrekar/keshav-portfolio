@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keshav Dawrekar | AI & Software Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ANIMATED PARTICLE BACKGROUND CANVAS -->
+  <canvas id="bgCanvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- FLOATING GLASS NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo" onclick="switchPage('home')">
+        <span class="logo-box">KD</span> Keshav<span>.dev</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-btn active" data-page="home" onclick="switchPage('home')">⚡ Home</button>
+        <button class="nav-btn" data-page="projects" onclick="switchPage('projects')">🚀 Projects & Skills</button>
+        <button class="nav-btn" data-page="about" onclick="switchPage('about')">🏆 About & Certs</button>
+      </nav>
+
+      <!-- COMMAND / SEARCH BAR -->
+      <div class="search-wrapper">
+        <span class="search-icon">⌘</span>
+        <input type="text" id="globalSearch" placeholder="Quick search (Java, Carbon, Azure)..." oninput="handleSearch(this.value)" />
+        <div id="searchResults" class="search-dropdown hidden"></div>
+      </div>
+
+      <!-- RIGHT CONTROLS -->
+      <div class="nav-actions">
+        <span id="userBadge" class="user-badge hidden">● Admin: Keshav</span>
+        <button class="icon-btn" title="Customize Theme & Photo" onclick="toggleSettings()">⚙️</button>
+        <button class="primary-btn small-btn" id="authBtn" onclick="handleAuthClick()">Login</button>
+        <button class="icon-btn mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-section active">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="status-pill">
+            <span class="pulse-dot"></span> B.Tech CSE • Chameli Devi Group of Institutions
+          </div>
+          <h1>Building Smart <br><span class="gradient-text">Software & Systems</span></h1>
+          <div class="typing-wrapper">
+            <span class="code-prefix">&gt;_</span>
+            <span id="typingRole"></span><span class="cursor">|</span>
+          </div>
+          <p class="hero-desc">
+            I'm <strong>Keshav Dawrekar</strong> — a Computer Science undergraduate passionate about engineering scalable Java & C++ applications, interactive web interfaces, and data-driven Power BI & Azure cloud solutions.
+          </p>
+
+          <div class="hero-cta">
+            <button class="primary-btn glow-btn" onclick="switchPage('projects')">Explore My Work 🚀</button>
+            <button class="outline-btn" onclick="switchPage('about')">Verified Certificates</button>
+          </div>
+
+          <div class="social-row">
+            <a href="https://github.com" target="_blank" class="social-chip">
+              <span>⚡</span> GitHub: Keshav Dawrekar
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="social-chip">
+              <span>💼</span> LinkedIn: Keshav Dawrekar
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D FLOATING AVATAR CARD -->
+        <div class="hero-avatar-box">
+          <div class="profile-glass-card tilt-card">
+            <div class="avatar-ring">
+              <div class="ring-spinner"></div>
+              <img id="heroProfileImg" src="./keshav.jpg" alt="Keshav Dawrekar" onerror="handleImgError(this)" />
+              <label class="cam-upload-btn" title="Change Profile Photo">
+                📷
+                <input type="file" accept="image/*" hidden onchange="uploadProfilePhoto(event)" />
+              </label>
+            </div>
+            <h3>Keshav Dawrekar</h3>
+            <p class="avatar-sub">B.Tech CSE • Indore, India</p>
+            <div class="mini-tags">
+              <span>Java</span>
+              <span>C++ / DSA</span>
+              <span>Azure</span>
+              <span>Power BI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE DEVELOPER TERMINAL -->
+      <div class="terminal-window tilt-card">
+        <div class="terminal-header">
+          <div class="term-dots">
+            <span class="t-red"></span><span class="t-yellow"></span><span class="t-green"></span>
+          </div>
+          <span class="term-title">keshav@cdgi-indore: ~/portfolio (Interactive Shell)</span>
+          <div class="term-quick-btns">
+            <button onclick="runCommand('skills')">skills</button>
+            <button onclick="runCommand('projects')">projects</button>
+            <button onclick="runCommand('education')">education</button>
+            <button onclick="runCommand('clear')">clear</button>
+          </div>
+        </div>
+        <div class="terminal-body" id="terminalOutput">
+          <div class="term-line"><span class="t-accent">keshav@portfolio:~$</span> whoami</div>
+          <div class="term-resp">Keshav Dawrekar — B.Tech CSE Undergraduate | Java, C++, DSA, Power BI & Microsoft Azure Developer.</div>
+          <div class="term-line"><span class="t-accent">keshav@portfolio:~$</span> <span class="term-hint">Click buttons above or type 'skills', 'projects', 'education' below...</span></div>
+        </div>
+        <div class="terminal-input-row">
+          <span class="t-accent">keshav@portfolio:~$</span>
+          <input type="text" id="terminalInput" placeholder="Type a command (skills / projects / clear) and press Enter..." onkeydown="handleTerminalKey(event)" />
+        </div>
+      </div>
+
+      <!-- ANIMATED METRICS -->
+      <div class="stats-grid">
+        <div class="glass-card stat-card tilt-card">
+          <div class="stat-icon">🎓</div>
+          <h3>CDGI</h3>
+          <p>B.Tech CSE Undergraduate</p>
+        </div>
+        <div class="glass-card stat-card tilt-card">
+          <div class="stat-icon">💻</div>
+          <h3>10+</h3>
+          <p>Core Languages & Tools</p>
+        </div>
+        <div class="glass-card stat-card tilt-card">
+          <div class="stat-icon">🚀</div>
+          <h3>3+</h3>
+          <p>Real-World Tech Projects</p>
+        </div>
+        <div class="glass-card stat-card tilt-card">
+          <div class="stat-icon">🏅</div>
+          <h3>4</h3>
+          <p>Industry Certifications</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: PROJECTS & SKILLS ==================== -->
+    <section id="page-projects" class="page-section">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">PORTFOLIO SHOWCASE</span>
+          <h2>Featured <span class="gradient-text">Projects & Skills</span></h2>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+          <button class="filter-btn" onclick="filterProjects('data', this)">Data & Cloud</button>
+          <button class="filter-btn" onclick="filterProjects('java', this)">Java & Web</button>
+          <button class="filter-btn" onclick="filterProjects('dsa', this)">C++ & DSA</button>
+          <button id="addProjectBtn" class="primary-btn small-btn hidden" onclick="openAddProjectModal()">+ Add Project</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project 1 -->
+        <div class="glass-card project-card tilt-card" data-category="data">
+          <div class="card-top-row">
+            <span class="tag">Power BI • Web Analytics</span>
+            <span class="proj-badge">FEATURED</span>
+          </div>
+          <h3>Carbon Sense</h3>
+          <p>Interactive sustainability & carbon footprint analytics platform visualizing daily emission patterns and eco-reduction insights.</p>
+          <div class="card-footer-row">
+            <button class="primary-btn small-btn" onclick="openProjectModal('Carbon Sense', 'Power BI, HTML5, CSS3, JavaScript', 'Tracks daily personal and industrial carbon emissions using Power BI data models and an interactive web dashboard with actionable sustainability KPIs.')">Inspect Architecture ⚡</button>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="glass-card project-card tilt-card" data-category="java">
+          <div class="card-top-row">
+            <span class="tag">Core Java • DSA • Web UI</span>
+            <span class="proj-badge">SYSTEM</span>
+          </div>
+          <h3>HealthTech Smart Care</h3>
+          <p>Smart patient health tracking and priority appointment scheduling system powered by Java object-oriented architecture and DSA queues.</p>
+          <div class="card-footer-row">
+            <button class="primary-btn small-btn" onclick="openProjectModal('HealthTech Smart Care', 'Core Java, DSA, HTML5, CSS3', 'Organizes patient vitals, emergency priority queues using Data Structures, and provides a responsive dashboard for real-time health monitoring.')">Inspect Architecture ⚡</button>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="glass-card project-card tilt-card" data-category="dsa">
+          <div class="card-top-row">
+            <span class="tag">C • C++ • Algorithms</span>
+            <span class="proj-badge">CORE ENGINE</span>
+          </div>
+          <h3>DSA & Core Logic Suite</h3>
+          <p>High-performance C and C++ algorithmic implementations covering sorting, searching, linked structures, and modular console tools.</p>
+          <div class="card-footer-row">
+            <button class="primary-btn small-btn" onclick="openProjectModal('DSA & Core Logic Suite', 'C, C++, Data Structures & Algorithms', 'Built in VS Code featuring custom memory-efficient implementations of arrays, linked lists, stacks, binary search, and modular management utilities.')">Inspect Architecture ⚡</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SKILL MATRIX -->
+      <div class="section-block">
+        <h3 class="section-title">⚡ Technical Proficiency Matrix</h3>
+        <div class="skills-grid">
+          <div class="glass-card skill-item tilt-card">
+            <div class="skill-top"><span>C & C++ Programming</span><span class="accent-text">90%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+          </div>
+          <div class="glass-card skill-item tilt-card">
+            <div class="skill-top"><span>Core Java & Advance Java (Learning)</span><span class="accent-text">85%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+          </div>
+          <div class="glass-card skill-item tilt-card">
+            <div class="skill-top"><span>HTML5, CSS3 & Modern JavaScript</span><span class="accent-text">88%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 88%"></div></div>
+          </div>
+          <div class="glass-card skill-item tilt-card">
+            <div class="skill-top"><span>Power BI & Microsoft Azure</span><span class="accent-text">82%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 82%"></div></div>
+          </div>
+          <div class="glass-card skill-item tilt-card">
+            <div class="skill-top"><span>Data Structures & Algorithms (DSA)</span><span class="accent-text">84%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 84%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ABOUT, CERTIFICATES & CONTACT ==================== -->
+    <section id="page-about" class="page-section">
+      <div class="glass-card about-banner tilt-card">
+        <span class="eyebrow">DEVELOPER PROFILE</span>
+        <h2>About <span class="gradient-text">Keshav Dawrekar</span></h2>
+        <p>
+          I am a Computer Science & Engineering student at <strong>Chameli Devi Group of Institutions (CDGI), Indore</strong>. My focus is on writing clean, logical code in <strong>C, C++, and Java</strong> while building modern web interfaces and cloud-connected analytics solutions with <strong>Microsoft Azure</strong> and <strong>Power BI</strong>.
+        </p>
+      </div>
+
+      <!-- CERTIFICATES -->
+      <div class="section-block">
+        <h3 class="section-title">🏆 Verified Certifications (Click any card to view)</h3>
+        <div class="certs-grid">
+          <div class="glass-card cert-card tilt-card" onclick="openCertModal('Microsoft Azure Fundamentals & Cloud Concepts', 'Microsoft Learn / Azure', 'AZ-900-KD2026')">
+            <span class="cert-badge">✓ VERIFIED CREDENTIAL</span>
+            <h4>Microsoft Azure Fundamentals</h4>
+            <p>Cloud Architecture, Virtual Machines, Storage & Azure Services</p>
+            <span class="view-link">Click to open certificate →</span>
+          </div>
+          <div class="glass-card cert-card tilt-card" onclick="openCertModal('Data Analytics & Visualization with Power BI', 'Microsoft Power BI', 'PBI-KD-8841')">
+            <span class="cert-badge">✓ VERIFIED CREDENTIAL</span>
+            <h4>Power BI Data Analytics</h4>
+            <p>Interactive BI Dashboards, Data Modeling & DAX Measures</p>
+            <span class="view-link">Click to open certificate →</span>
+          </div>
+          <div class="glass-card cert-card tilt-card" onclick="openCertModal('Data Structures & Algorithms in C++ & Java', 'Computer Science Core', 'DSA-KD-4092')">
+            <span class="cert-badge">✓ VERIFIED CREDENTIAL</span>
+            <h4>DSA in C++ & Java</h4>
+            <p>Algorithmic Problem Solving, Time Complexity & Core Structures</p>
+            <span class="view-link">Click to open certificate →</span>
+          </div>
+          <div class="glass-card cert-card tilt-card" onclick="openCertModal('Modern Web Engineering (HTML5, CSS3 & JS)', 'Web Development', 'WEB-KD-7710')">
+            <span class="cert-badge">✓ VERIFIED CREDENTIAL</span>
+            <h4>Modern Web Foundations</h4>
+            <p>Responsive UI/UX, CSS Grid/Flexbox & Interactive DOM</p>
+            <span class="view-link">Click to open certificate →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="glass-card contact-box">
+        <h3>📩 Send a Direct Message</h3>
+        <form id="contactForm" onsubmit="submitContact(event)">
+          <div class="form-row">
+            <input type="text" id="senderName" placeholder="Your Full Name" required />
+            <input type="email" id="senderEmail" placeholder="Your Email Address" required />
+          </div>
+          <textarea id="senderMsg" rows="4" placeholder="Hi Keshav, I checked out your portfolio..." required></textarea>
+          <button type="submit" class="primary-btn glow-btn">Send Message 🚀</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 <strong>Keshav Dawrekar</strong> • B.Tech CSE, Chameli Devi Group of Institutions, Indore</p>
+  </footer>
+
+  <!-- SETTINGS DRAWER -->
+  <aside id="settingsDrawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h3>⚙️ Studio Controls</h3>
+      <button class="icon-btn" onclick="toggleSettings()">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="setting-group">
+        <label>Theme Mode</label>
+        <button class="outline-btn full-width" onclick="toggleTheme()">Toggle Dark / Light Mode</button>
+      </div>
+      <div class="setting-group">
+        <label>Neon Accent Theme</label>
+        <div class="color-dots">
+          <button class="dot cyan" title="Cyber Cyan" onclick="setAccent('#00f5d4', '#3b82f6')"></button>
+          <button class="dot purple" title="Electric Purple" onclick="setAccent('#c084fc', '#ec4899')"></button>
+          <button class="dot emerald" title="Matrix Emerald" onclick="setAccent('#10b981', '#06b6d4')"></button>
+          <button class="dot amber" title="Solar Gold" onclick="setAccent('#f59e0b', '#ef4444')"></button>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>Update Profile Picture</label>
+        <input type="file" accept="image/*" onchange="uploadProfilePhoto(event)" />
+        <button class="outline-btn small-btn" style="margin-top:8px;" onclick="resetPhoto()">Reset to keshav.jpg</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- GLOBAL MODAL -->
+  <div id="globalModal" class="modal-backdrop hidden" onclick="closeModal(event)">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
